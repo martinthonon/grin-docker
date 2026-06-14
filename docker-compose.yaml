@@ -1,0 +1,43 @@
+services:
+  grin_mainnet:
+    build: .
+    container_name: grin_mainnet
+    restart: unless-stopped
+    ports:
+      - "3414:3414"
+    volumes:
+      - ./grin-mainnet.toml:/root/.grin/main/grin-server.toml:ro
+      - grin_mainnet:/root/.grin
+    command:
+      - "--no-tui"
+
+  grin_testnet:
+    build: .
+    container_name: grin_testnet
+    restart: unless-stopped
+    ports:
+      - "13414:13414"
+    volumes:
+      - ./grin-testnet.toml:/root/.grin/test/grin-server.toml:ro
+      - grin_testnet:/root/.grin
+    command:
+      - "--testnet"
+      - "--no-tui"
+
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./conf:/etc/caddy
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  grin_mainnet:
+  grin_testnet:
+  caddy_data:
+  caddy_config:

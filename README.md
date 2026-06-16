@@ -29,11 +29,9 @@ Request ──► │          │  └─────────────�
 
 The files are pre-configured as follows:
 
-| Setting          | Mainnet                      | Testnet                    |
-|------------------|------------------------------|----------------------------|
-| API address      | `0.0.0.0:3413`               | `0.0.0.0:13413`            |
-| Foreign API auth | `Disabled`                   | `Disabled`                 |
-| Owner API auth   | `~/.grin/main/.api_secret`   | `~/.grin/test/.api_secret` |
+| Setting          | Mainnet                    | Testnet                    |
+|------------------|----------------------------|----------------------------|
+| Foreign API auth | `Disabled`                 | `Disabled`                 |
 
 To use Grin's auto-generated config instead, comment out the bind-mount in `docker-compose.yaml`.
 
@@ -47,11 +45,11 @@ Set your domain in `conf/Caddyfile`. Caddy handles TLS automatically via Let's E
 
 ```
 mainnet.example.com {
-  reverse_proxy grin_mainnet:3413
+  reverse_proxy 127.0.0.1:3413
 }
 
 testnet.example.com {
-  reverse_proxy grin_testnet:13413
+  reverse_proxy 127.0.0.1:13413
 }
 ```
 

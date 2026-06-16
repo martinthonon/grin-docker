@@ -1,7 +1,7 @@
 mainnet.example.com {
-  reverse_proxy grin_mainnet:3413
+  reverse_proxy 127.0.0.1:3413
 }
 
 testnet.example.com {
-  reverse_proxy grin_testnet:13413
+  reverse_proxy 127.0.0.1:13413
 }

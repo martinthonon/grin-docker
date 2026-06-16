@@ -3,8 +3,7 @@ services:
     build: .
     container_name: grin_mainnet
     restart: unless-stopped
-    ports:
-      - "3414:3414"
+    network_mode: host
     volumes:
       - ./grin-mainnet.toml:/root/.grin/main/grin-server.toml:ro
       - grin_mainnet:/root/.grin

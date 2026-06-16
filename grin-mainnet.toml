@@ -27,7 +27,7 @@ db_root = "/root/.grin/main/chain_data"
 #tls_certificate_key = ""
 
 #the address on which services will listen, e.g. Transaction Pool
-api_http_addr = "0.0.0.0:3413"
+api_http_addr = "127.0.0.1:3413"
 
 #path of the secret token used by the Rest API and v2 Owner API to authenticate the calls
 #comment the it to disable basic auth
@@ -85,7 +85,7 @@ run_test_miner = false
 #The interface on which to listen.
 #0.0.0.0 will listen on all interfaces, allowing others to interact
 #127.0.0.1 will listen on the local machine only
-host = "0.0.0.0"
+host = "::"
 
 #The port on which to listen.
 port = 3414
